@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Node
+node_modules/
+dist/
+build/
+
+# Flutter
+.build/
+.dart_tool/
+.idea/
+*.iml
+
+# OS
+.DS_Store

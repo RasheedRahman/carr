@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FFC928;
+  --color-primary-hover: #E5AD00;
+  --color-brand: #171717;
+  --color-accent: #FFC928;
+  --color-accent-soft: rgba(255, 201, 40, 0.16);
+  --color-page: #F7F7F7;
+  --color-card: #ffffff;
+  --color-ink: #171717;
+  --color-muted: #707070;
+  --color-line: #E5E5E5;
+  --color-sidebar: #F7F7F7;
+  --color-sidebar-soft: #F0F0F0;
+  --color-sidebar-text: #171717;
+  --color-danger: #ef4444;
+  --color-success: #16a34a;
+  --color-warning: #f59e0b;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  --color-brand: #FFC928;
+  --color-accent: #FFC928;
+  --color-accent-soft: rgba(255, 201, 40, 0.16);
+  --color-page: #101010;
+  --color-card: #1C1C1C;
+  --color-ink: #FFFFFF;
+  --color-muted: #B3B3B3;
+  --color-line: #333333;
+  --color-sidebar: #080808;
+  --color-sidebar-soft: #171717;
+  --color-sidebar-text: #FFFFFF;
+}
+
+@utility bg-gradient-brand {
+  background-image: linear-gradient(135deg, #171717 0%, #FFC928 55%, #E5AD00 100%);
+}
+
+@layer base {
+  button,
+  input,
+  select,
+  optgroup,
+  textarea {
+    background-color: unset;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="number"],
+  input[type="search"],
+  input[type="url"],
+  input[type="tel"],
+  textarea,
+  select {
+    background-color: var(--color-card);
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted);
+  }
+
+  input[type="text"]:focus,
+  input[type="email"]:focus,
+  input[type="password"]:focus,
+  input[type="number"]:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(255, 201, 40, 0.18);
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-page);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.leaflet-container {
+  font-family: var(--font-sans);
+  background: var(--color-page);
+  z-index: 0;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--color-card);
+  color: var(--color-ink);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--color-muted);
+}
+
+.dark .carr-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.7);
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.insight-text {
+  color: #171717;
+}
+.dark .insight-text {
+  color: #ffffff;
+}
